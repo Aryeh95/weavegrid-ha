@@ -11,7 +11,7 @@ Custom Home Assistant integration for **WeaveGrid** utility managed-charging por
   - **`Peak Avoidance` Switch**: Toggles Peak Avoidance via GraphQL while preserving your weekday/weekend ready-by times, solar hours, and low-battery protection. It only sends settings it has read back from WeaveGrid, and it is unavailable (and refuses to write) whenever the current settings couldn't be read, so your schedule is never overwritten with defaults.
 - **Rich Sensors & Session History**:
   - Plugged-in, Charging, At-Home, and Smart Charging binary sensors
-  - Scheduled Charge Start, Next Charge Start, and Target Ready-By timestamp sensors
+  - Scheduled Charge Start, Scheduled Charge Stop, Next Charge Start, and Target Ready-By timestamp sensors
   - Estimated Range Added (`mi`) and Battery Level (`%`, for direct vehicle telematics)
   - Last Session Cost, Last Session Energy (`kWh`), and Last Session Duration (`h`)
   - **Recent Charging Sessions** sensor with up to 12 recent sessions (`date`, `start`, `end`, `duration_hours`, `energy_kwh`, `cost`, `rate` (average $/kWh paid), `max_rate` (highest span price), `off_peak_energy_kwh`, `off_peak_cost`, `off_peak_percent`, `smart`, `compliant`, and per-span `spans`) in its `sessions` attribute
@@ -49,6 +49,7 @@ Custom Home Assistant integration for **WeaveGrid** utility managed-charging por
 | `switch` | **Peak Avoidance** | Enables/disables Peak Avoidance while keeping your ready-by schedule |
 | `sensor` | **Charging Status** | `Scheduled`, `Smart Charging`, `Charging (Override)`, `Plugged In (Idle)`, `Ready`, or `Unplugged` |
 | `sensor` | **Scheduled Charge Start** | Planned charging start timestamp |
+| `sensor` | **Scheduled Charge Stop** | Planned charging end timestamp for the current plan |
 | `sensor` | **Next Charge Start** | Next scheduled charging segment start timestamp |
 | `sensor` | **Target Ready By** | Target completion timestamp |
 | `sensor` | **Estimated Range Added** | Estimated miles added by ready-by time (`mi`) |

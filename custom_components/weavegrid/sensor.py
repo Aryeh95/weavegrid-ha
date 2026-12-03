@@ -75,6 +75,13 @@ SENSORS: tuple[WeaveGridSensorDescription, ...] = (
         value_fn=lambda v: _parse_ts(v.charge_start_dttm),
     ),
     WeaveGridSensorDescription(
+        key="charge_stop",
+        name="Scheduled Charge Stop",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        icon="mdi:clock-end",
+        value_fn=lambda v: _parse_ts(v.stop_dttm),
+    ),
+    WeaveGridSensorDescription(
         key="next_charge_start",
         name="Next Charge Start",
         device_class=SensorDeviceClass.TIMESTAMP,
